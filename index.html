@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Galinha Feliz — Sir.Allura</title>
+
+  <!-- Rampart One -->
+  <link href="https://fonts.googleapis.com/css2?family=Rampart+One&display=swap" rel="stylesheet" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#99ddff" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="stage">
+    <header id="topbar">
+      <div id="timer" aria-live="polite">Tempo: 0</div>
+      <div class="controls-right">
+        <button id="sound-btn" class="ghost" aria-pressed="true" aria-label="Som ligado">🔊</button>
+        <div id="contador" aria-live="polite">Ovos: 0</div>
+      </div>
+    </header>
+
+    <main id="game-area" aria-label="Área de jogo" tabindex="0">
+      <div class="horizon"></div>
+      <!-- galinha e ovos são inseridos via JS -->
+      <div class="hint">Toque aqui ou aperte a barra de espaço para botar ovo 🥚</div>
+    </main>
+
+    <section class="controls">
+      <div class="row">
+        <button id="start-btn" aria-label="Iniciar desafio">Iniciar Desafio (20s)</button>
+        <button id="reset-btn" class="ghost" aria-label="Limpar histórico">Limpar Histórico</button>
+      </div>
+      <div class="row small">
+        <label for="tempo">Tempo (s):</label>
+        <input id="tempo" type="range" min="10" max="60" step="5" value="20" />
+        <span id="tempo-val">20</span>
+      </div>
+    </section>
+
+    <p id="resultado" aria-live="polite"></p>
+
+    <section id="historico" aria-label="Histórico de partidas">
+      <strong>Histórico de pontuações:</strong>
+      <ul id="lista-historico"></ul>
+    </section>
+
+    <footer class="footer-text">Powered by: Sir.Allura</footer>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Registro do Service Worker para PWA/offline
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+:root{
+  --sky1:#cceeff;
+  --sky2:#99ddff;
+  --grass:#9be07a;
+  --accent:#ffcc00;
+  --panel: rgba(255,255,255,0.9);
+  --egg:#f3e5ab;
+  --text:#222;
+  --brand:#000; /* Powered by em preto */
+}
+
+*{ box-sizing:border-box }
+html,body{ height:100% }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Helvetica Neue", sans-serif;
+  background: linear-gradient(180deg,var(--sky1),var(--sky2));
+  display:flex; flex-direction:column; align-items:center;
+  color:var(--text);
+  min-height:100vh; overflow:hidden;
+}
+
+/* container */
+.stage{ width:100%; max-width:860px; margin:14px; display:flex; flex-direction:column; gap:12px }
+
+/* top bar */
+#topbar{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:10px; border-radius:14px; background:var(--panel);
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+}
+#timer, #contador{
+  font-weight:800; font-size:18px; padding:8px 12px; border-radius:10px; background:#fff;
+}
+.controls-right{ display:flex; gap:8px; align-items:center }
+
+/* buttons */
+button{
+  background:linear-gradient(180deg,#ffd54d,#ffb300);
+  border:none; padding:14px 22px; border-radius:14px;
+  font-weight:900; font-size:18px; cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+button.ghost{
+  background:transparent; border:2px solid rgba(0,0,0,.08); padding:10px 14px; border-radius:10px;
+  box-shadow:none; font-weight:700;
+}
+.controls .row{ display:flex; gap:12px; align-items:center; justify-content:center }
+.controls .row.small{ gap:10px; font-weight:700 }
+
+/* range */
+#tempo{ width:200px }
+
+/* game area */
+#game-area{
+  position:relative; height:58vh; min-height:360px; border-radius:14px;
+  overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.12);
+  outline:none;
+}
+.horizon{
+  position:absolute; left:0; right:0; bottom:0; height:38%;
+  background:linear-gradient(180deg,var(--grass),#7eca55);
+  border-top-left-radius:40% 20px; border-top-right-radius:40% 20px;
+}
+.hint{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.92); padding:10px 14px; border-radius:12px;
+  box-shadow:0 8px 18px rgba(0,0,0,.12);
+  font-weight:700
+}
+
+/* galinha (CSS) */
+.galinha{ position:absolute; width:96px; height:96px; transform-origin:center top; pointer-events:none; z-index:20; }
+.galinha .body{ position:absolute; left:12px; top:28px; width:68px; height:60px; background:#ffcc99; border-radius:50% 50% 45% 45%; border:3px solid #cc8a4a; }
+.galinha .head{ position:absolute; left:40px; top:4px; width:46px; height:46px; background:#ffcc99; border-radius:50%; border:3px solid #cc8a4a; }
+.galinha .eye{ position:absolute; width:8px; height:8px; background:#111; border-radius:50%; left:50%; top:20%; transform:translateX(-50%); }
+.galinha .beak{ position:absolute; width:18px; height:12px; background:#ff8c2b; left:58px; top:26px; transform:rotate(10deg); border-radius:4px; }
+.galinha .wing{ position:absolute; width:32px; height:26px; background:#ffb87a; left:10px; top:36px; border-radius:40px; transform: rotate(-12deg); }
+.galinha .comb{ position:absolute; width:16px; height:12px; background:#ff5577; left:44px; top:-6px; border-radius:8px 8px 4px 4px; }
+
+/* ovo */
+.ovo{
+  position:absolute; width:36px; height:48px; background:var(--egg);
+  border-radius:48% 52% 50% 50% / 55% 55% 45% 45%;
+  border:2px solid rgba(160,130,80,.9);
+  box-shadow:0 6px 14px rgba(0,0,0,.12), inset -6px -6px 12px rgba(255,255,255,.35);
+  z-index:10; transform-origin:center center; animation:eggPop .14s ease;
+}
+@keyframes eggPop{ 0%{ transform:scale(.2); opacity:0 } 70%{ transform:scale(1.08); opacity:1 } 100%{ transform:scale(1) } }
+
+/* resultado & histórico */
+#resultado{ text-align:center; font-weight:800; padding:6px }
+#historico{ background:var(--panel); border-radius:14px; padding:10px; max-height:180px; overflow:auto }
+#historico ul{ margin:8px 12px; padding-left:18px }
+#historico li{ margin:6px 0; font-weight:700 }
+
+/* footer */
+.footer-text{
+  font-family:'Rampart One', cursive; font-size:18px; color:var(--brand); text-align:center; padding:8px 0;
+}
+
+/* responsive */
+@media (max-width:520px){
+  #game-area{ height:62vh }
+  .galinha{ width:76px; height:76px }
+  .galinha .body{ left:8px; width:56px; height:48px }
+  .galinha .head{ left:34px; width:40px; height:40px }
+  .ovo{ width:28px; height:38px }
+  button{ padding:12px 18px; font-size:16px }
+}
